@@ -1,0 +1,20 @@
+-- tạo schema tên libaray
+create schema library;
+-- tạo bang Books
+create table library.books (
+    book_id SERIAL PRIMARY KEY,
+    title VARCHAR(100) NOT NULL,
+    author VARCHAR(50) NOT NULL,
+    published_year INTEGER,
+    price REAL
+);
+-- xem tat ca các database
+select datname from pg_database;
+
+-- xem tat ca cac schema trong database
+select schema_name from information_schema.schema;
+
+-- xem cau truc bang books
+select column_name, data_type
+from information_schema.columns
+where table_name = 'books';
